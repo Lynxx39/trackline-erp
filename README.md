@@ -1,43 +1,50 @@
-# Trackline ERP — Heavy Equipment, Workshop, Sparepart, Finance & HR
+# Trackline ERP
 
-Sistem ERP operasional alat berat, workshop, gudang sparepart, SPK kebun, keuangan, dan HR berbasis **React 19 + TypeScript + Vite + Tailwind CSS v4 + Dexie (IndexedDB)** yang siap di-host 100% gratis di **GitHub Pages**.
+Sistem ERP berbasis web untuk operasional alat berat, workshop, gudang sparepart, SPK kebun, keuangan, dan HR. Menggunakan arsitektur *local-first* dengan penyimpanan IndexedDB (`Dexie.js`) dan dukungan role-based workflow (`Owner`, `Gudang`, `Workshop`, `Finance`, `HRD`).
 
-## 20 Modul Terintegrasi
+**Live Demo:** https://lynxx39.github.io/trackline-erp/
 
-### 1. Gudang, Sparepart & Procurement
-1. **Data Part**: Master barang, part number, harga, rak, stok minimal, dan upload foto part (otomatis dikompresi ke WebP).
-2. **History Part Setiap Unit**: Pelacakan historis pemakaian sparepart per unit alat berat beserta HM pemasangan & mekanik.
-3. **Barang Masuk & Keluar**: Mutasi stok barang baru/bekas yang otomatis memperbarui saldo stok dan history unit.
-4. **PO Barang**: Purchase Order multi-item dengan workflow status dan cetak dokumen PO.
-5. **List Invoice PO Barang**: Pelacakan tagihan PO yang otomatis terhubung ke Kontrol Hutang.
-6. **Stok Barang & Barang Bekas Unit**: Monitoring stok barang baru (indikator kritis) + inventaris barang bekas kanibal/rekondisi per asal unit.
+## Tech Stack
 
-### 2. Workshop & Operasional Unit
-7. **Rekap HM**: Pencatatan Hour Meter harian yang otomatis memajukan HM unit dan menghitung jam kerja.
-8. **Rekap Hasil Perbaikan Unit**: Riwayat perbaikan, keluhan, tindakan mekanik, downtime, dan biaya.
-9. **Rekap Surat Jalan**: Logistik pengiriman antar site/kebun lengkap dengan fitur cetak Surat Jalan.
-10. **Rekap Jadwal Servis**: Tracking PM 250/500/1000/2000 otomatis berdasarkan HM unit aktual + aksi selesai servis 1-klik.
-11. **Rekap Job Pending**: Daftar pekerjaan tertunda lengkap dengan prioritas & tombol konversi langsung menjadi Hasil Perbaikan.
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4
+- **Storage:** Dexie.js (IndexedDB)
+- **Visualisasi & UI:** Recharts, Framer Motion, Lucide React
 
-### 3. Keuangan, Kebun & HR
-12. **Cash Request**: Pengajuan dana operasional dengan approval workflow dan cetak form Cash Request.
-13. **Rekap SPK Kebun**: Monitoring SPK per afdeling, progres realisasi hektar (Ha), dan nilai kontrak.
-14. **Transaksi SH & Project**: Pencatatan arus kas masuk/keluar kategori SH, Project, dan Rental unit.
-15. **Form Kontrol Piutang**: Monitoring tagihan klien, jatuh tempo, dan input pembayaran bertahap.
-16. **Form Kontrol Hutang**: Monitoring kewajiban vendor (termasuk sinkron otomatis dari Invoice PO) + input pembayaran.
-17. **Forecast**: Proyeksi arus kas 4 bulan ke depan menggunakan data piutang, SPK, hutang, cash request, dan komponen tambahan.
-18. **Data Karyawan (Masuk & Resign)**: Direktori SDM aktif dan riwayat resign lengkap.
-19. **Cuti Karyawan**: Pengajuan cuti yang otomatis memotong kuota tahunan saat disetujui.
-20. **Absensi Karyawan (Ijin, Sakit, Alpa)**: Rekap harian & ringkasan agregat absensi per karyawan.
+## Modul Utama (20 Modul)
 
-## Menjalankan Secara Lokal
+### Gudang, Sparepart & Procurement
+- **Data Part** — Master barang, part number, harga, rak, stok minimal, dan upload foto part (kompresi WebP otomatis).
+- **History Part per Unit** — Pelacakan pemakaian sparepart per unit alat berat beserta HM pemasangan dan mekanik.
+- **Barang Masuk & Keluar** — Mutasi stok baru/bekas yang otomatis memperbarui saldo stok dan riwayat unit.
+- **PO Barang** — Purchase Order multi-item dengan workflow status dan cetak dokumen.
+- **List Invoice PO** — Pelacakan tagihan PO yang terhubung ke Kontrol Hutang.
+- **Stok & Barang Bekas Unit** — Monitoring stok baru (indikator kritis) dan inventaris barang bekas kanibal/rekondisi.
+
+### Workshop & Operasional Unit
+- **Rekap HM** — Pencatatan Hour Meter harian untuk menghitung jam kerja dan progres HM unit.
+- **Rekap Hasil Perbaikan** — Riwayat perbaikan, keluhan, tindakan mekanik, downtime, dan biaya.
+- **Rekap Surat Jalan** — Logistik pengiriman antar site/kebun lengkap dengan cetak dokumen.
+- **Rekap Jadwal Servis** — Tracking PM 250/500/1000/2000 otomatis berdasarkan HM aktual.
+- **Rekap Job Pending** — Daftar pekerjaan tertunda dengan prioritas dan konversi langsung ke Hasil Perbaikan.
+
+### Keuangan, Kebun & HR
+- **Cash Request** — Pengajuan dana operasional dengan approval workflow dan cetak form.
+- **Rekap SPK Kebun** — Monitoring SPK per afdeling, realisasi hektar (Ha), dan nilai kontrak.
+- **Transaksi SH & Project** — Pencatatan arus kas masuk/keluar kategori SH, Project, dan Rental unit.
+- **Kontrol Piutang & Hutang** — Monitoring tagihan klien, kewajiban vendor (sinkron dari Invoice PO), jatuh tempo, dan pembayaran bertahap.
+- **Forecast** — Proyeksi arus kas 4 bulan ke depan berdasarkan piutang, SPK, hutang, dan cash request.
+- **Data Karyawan, Cuti & Absensi** — Direktori SDM aktif/resign, pengajuan cuti dengan pemotongan kuota otomatis, dan rekap harian.
+
+## Menjalankan Lokal
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Deploy ke GitHub Pages
+## Build Produksi
 
-Repo sudah dilengkapi workflow `.github/workflows/deploy.yml` dan `base: './'` di `vite.config.ts`.
-Push ke branch `main`, lalu aktifkan **Settings → Pages → Source: GitHub Actions** di repository GitHub.
+```bash
+npm run build
+npm run preview
+```
